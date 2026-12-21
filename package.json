@@ -8,10 +8,10 @@
     "test": "npm run coverage"
   },
   "dependencies": {
-    "entcore": "dev",
+    "entcore": "npm:@edifice.io/infra-front@dev",
     "awesome-typescript-loader": "3.2.1",
     "core-js": "2.4.1",
-    "entcore-toolkit": "dev",
+    "entcore-toolkit": "npm:@edifice.io/toolkit@dev",
     "file-saver": "^1.3.3",
     "gulp": "3.9.1",
     "gulp-clean": "^0.3.2",
