@@ -16,7 +16,6 @@
     "gulp": "3.9.1",
     "gulp-clean": "^0.3.2",
     "gulp-concat": "^2.6.1",
-    "gulp-sass": "^3.2.1",
     "gulp-sourcemaps": "^2.6.0",
     "html2canvas": "^1.0.0-alpha.12",
     "merge2": "^1.1.0",
@@ -50,5 +49,8 @@
   "bugs": {
     "url": "https://github.com/OPEN-ENT-NG/cahier-de-textes/issues"
   },
-  "homepage": "https://github.com/OPEN-ENT-NG/cahier-de-textes"
+  "homepage": "https://github.com/OPEN-ENT-NG/cahier-de-textes",
+  "overrides": {
+    "graceful-fs": "^4.2.11"
+  }
 }

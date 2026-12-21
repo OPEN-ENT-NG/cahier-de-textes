@@ -11,16 +11,15 @@ import {http} from 'entcore-toolkit';
 import {mockHttpResponse} from '../../test-utils/httpMock';
 import {notebookService} from "../NotebookService";
 import {INotebookRequest, INotebookResponse} from "../../model/Notebook";
-import DoneCallback = jest.DoneCallback;
 
 describe('notebookService',  () => {
-    it('should call service first', (done: DoneCallback) => {
+    // Await the service so that the assertion is checked: the previous version called done()
+    // synchronously and only produced an unhandled rejection (fatal since node 15).
+    it('should call service first', async () => {
         const data = { response: true };
         (http.get as jest.Mock).mockResolvedValueOnce(mockHttpResponse(data, {url: `/diary/notebooks?structure_id=`}));
-        const notebookRequest: INotebookRequest = {};
-        notebookService.getNotebooks(notebookRequest).then((response: INotebookResponse) => {
-            expect(response).toEqual(data);
-        });
-        done();
+        const notebookRequest: INotebookRequest = {page: 0};
+        const response: INotebookResponse = await notebookService.getNotebooks(notebookRequest);
+        expect(response).toEqual(data);
     });
 });

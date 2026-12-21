@@ -10,18 +10,17 @@ jest.mock('entcore-toolkit', () => Object.assign({}, (jest as any).requireActual
 import {http} from 'entcore-toolkit';
 import {mockHttpResponse} from '../../test-utils/httpMock';
 import {subjectService} from "../SubjectService";
-import DoneCallback = jest.DoneCallback;
 import {Subject} from "../../model";
 
 describe('subjectService',  () => {
-    it('should call getTimetableSubjects service first', (done: DoneCallback) => {
+    // Await the service so that the assertion is checked: the previous version called done()
+    // synchronously and only produced an unhandled rejection (fatal since node 15).
+    it('should call getTimetableSubjects service first', async () => {
         const structureId: string = '111';
-        const data = { response: true };
+        const data = [{id: 'subjectId', name: 'subjectName'}];
         (http.get as jest.Mock).mockResolvedValueOnce(mockHttpResponse(data, {url: `/diary/timetableSubjects/${structureId}`}));
-        subjectService.getTimetableSubjects(structureId).then((response: Subject[]) => {
-            console.log(response);
-            expect(response).toEqual(data);
-        });
-        done();
+        const response: Subject[] = await subjectService.getTimetableSubjects(structureId);
+        expect(response.map((subject: Subject) => ({id: subject.id, label: subject.label})))
+            .toEqual([{id: 'subjectId', label: 'subjectName'}]);
     });
 });
